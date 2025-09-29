@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аэро-Гео - Дроны с ИИ для геодезических работ</title>
+    <style>
+        /* Сброс стилей по умолчанию */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        /* Контейнер для центрирования контента */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Шапка сайта */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        /* Навигация */
+        nav {
+            background-color: #34495e;
+            padding: 10px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #3498db;
+        }
+        
+        /* Основное содержимое */
+        main {
+            padding: 30px 0;
+            min-height: 70vh;
+        }
+        
+        /* Секции */
+        section {
+            margin-bottom: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        /* Подвал */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        
+        /* Герой-секция */
+        .hero {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: 8px;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Стили для заголовков */
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            margin: 25px 0 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Стили для списков */
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        /* Преимущества */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .benefit-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            transition: transform 0.3s;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-card h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        /* Технологии */
+        .tech-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .tech-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tech-item:before {
+            content: "✓";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Сферы применения */
+        .applications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .application-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .application-item:before {
+            content: "✓";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul li {
+                margin-bottom: 10px;
+                margin-right: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Аэро-Гео</div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="service.html">Услуги</a></li>
+                <li><a href="port.html">Портфолио</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>Инновационные дроны с ИИ для геодезических работ</h1>
+                <p>Преобразуем традиционные методы геодезии с помощью передовых беспилотных технологий и искусственного интеллекта</p>
+                <a href="#mission" class="cta-button">Узнать больше</a>
+            </section>
+            
+            <section id="mission">
+                <h2>Наша миссия</h2>
+                <p>Аэро-Гео — это инновационная компания, специализирующаяся на разработке и производстве передовых беспилотных авиационных систем для геодезических и картографических работ. Наша миссия — преобразовать традиционные методы геодезии, предоставляя высокоточные, эффективные и доступные решения на основе дронов.</p>
+            </section>
+            
+            <section id="technologies">
+                <h2>Наши технологии</h2>
+                <p>Мы разрабатываем специализированные дроны, оснащенные современным оборудованием для выполнения точных геодезических измерений:</p>
+                
+                <div class="tech-list">
+                    <div class="tech-item">Высокоточные GNSS-приемники для сантиметровой точности позиционирования</div>
+                    <div class="tech-item">Лидарные системы для создания детальных 3D-моделей местности</div>
+                    <div class="tech-item">Мультиспектральные камеры для анализа растительности и почв</div>
+                    <div class="tech-item">Тепловизоры для выявления невидимых глазу особенностей местности</div>
+                    <div class="tech-item">Специализированное ПО для обработки и анализа геоданных</div>
+                </div>
+            </section>
+            
+            <section id="benefits">
+                <h2>Преимущества наших решений</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <h3>Экономия времени</h3>
+                        <p>Сокращение времени на проведение измерений до 80% по сравнению с традиционными методами</p>
+                    </div>
+                    <div class="benefit-card">
+                        <h3>Повышенная точность</h3>
+                        <p>Точность измерений до 1-2 см в плане и по высоте</p>
+                    </div>
+                    <div class="benefit-card">
+                        <h3>Безопасность</h3>
+                        <p>Исключение рисков для персонала при работе в опасных условиях</p>
+                    </div>
+                    <div class="benefit-card">
+                        <h3>Доступность данных</h3>
+                        <p>Возможность получать актуальные данные в труднодоступных местах</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="team">
+                <h2>Наша команда</h2>
+                <p>В нашей команде работают ведущие специалисты в области геодезии, аэрофотосъемки, робототехники и разработки программного обеспечения. Мы объединяем многолетний опыт полевых работ с инновационными технологиями для создания решений, которые действительно работают в реальных условиях.</p>
+            </section>
+            
+            <section id="applications">
+                <h2>Сферы применения</h2>
+                <p>Наши дроны успешно применяются в различных отраслях:</p>
+                
+                <div class="applications">
+                    <div class="application-item">Картография и кадастр</div>
+                    <div class="application-item">Горная промышленность и карьеры</div>
+                    <div class="application-item">Строительство и инфраструктурные проекты</div>
+                    <div class="application-item">Сельское хозяйство и мониторинг земель</div>
+                    <div class="application-item">Археология и сохранение культурного наследия</div>
+                    <div class="application-item">Экологический мониторинг</div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Аэро-Гео. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>
